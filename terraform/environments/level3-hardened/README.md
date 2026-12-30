@@ -37,7 +37,7 @@ terraform apply
 Once the nodes are provisioned, apply the security manifests located in [`kubernetes/security/`](../../../kubernetes/security/):
 
 1. **etcd Secrets Encryption at Rest**:
-   Place [`kubernetes/security/encryption-config.yaml`](../../../kubernetes/security/encryption-config.yaml) in `/etc/kubernetes/enc/` on all control plane nodes before running `kubeadm init`.
+   For a **new cluster**, run `python3 kubernetes/security/render-encryption-config.py /private/path/encryption-config.yaml` once from the repository root with a private output directory. Install the same file as `/etc/kubernetes/enc/encryption-config.yaml` with mode 0600 on every control plane node. Mount it into the API server and configure `--encryption-provider-config` to use that path. Verify the active configuration and keep a protected backup. Never replace the only copy of an existing key. Existing clusters require a coordinated rotation and re-encryption of stored data.
 2. **API Server Audit Logging**:
    Place [`kubernetes/security/audit-policy.yaml`](../../../kubernetes/security/audit-policy.yaml) in `/etc/kubernetes/audit/` to capture security audit trails.
 3. **Network Policies**:

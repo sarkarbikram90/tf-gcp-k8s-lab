@@ -326,7 +326,7 @@ terraform apply
 ### 2. Configure In-Cluster Security Controls
 
 1. **etcd Secrets Encryption at Rest**:
-   Copy [`kubernetes/security/encryption-config.yaml`](kubernetes/security/encryption-config.yaml) to `/etc/kubernetes/enc/encryption-config.yaml` on all control plane nodes before running `kubeadm init`.
+   For a **new cluster**, run `python3 kubernetes/security/render-encryption-config.py /private/path/encryption-config.yaml` once from the repository root with a private output directory. Install the same file as `/etc/kubernetes/enc/encryption-config.yaml` with mode 0600 on every control plane node. Mount it into the API server and configure `--encryption-provider-config` to use that path. Verify the active configuration and keep a protected backup. Never replace the only copy of an existing key. Existing clusters require a coordinated rotation and re-encryption of stored data.
 2. **API Server Audit Logging**:
    Copy [`kubernetes/security/audit-policy.yaml`](kubernetes/security/audit-policy.yaml) to `/etc/kubernetes/audit/audit-policy.yaml` on control plane nodes.
 3. **Default-Deny & Cilium Layer-7 eBPF Network Policies**:
